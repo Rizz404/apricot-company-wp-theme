@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
         <h4>RELATED</h4>
         <ul>
           <li><a href="https://apricot-j.co.jp/apricot/" target="_blank" rel="noopener noreferrer">公式サイト</a></li>
-          <li><a href="https://apricot-j.co.jp/AIsupport/" target="_blank" rel="noopener noreferrer">AI支援サイト</a></li>
+          <li><a href="http://ai.apricot-j.co.jp/" target="_blank" rel="noopener noreferrer">AI支援サイト</a></li>
           <li><a href="https://apricot-j.co.jp/apricot/company.html" target="_blank" rel="noopener noreferrer">会社案内の詳細を見る</a></li>
         </ul>
       </div>
