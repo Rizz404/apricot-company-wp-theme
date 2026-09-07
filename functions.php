@@ -254,6 +254,7 @@ function apricot_theme_get_page_definitions() {
         array( 'slug' => 'service', 'title' => '事業内容',     'template' => 'page-service.php' ),
         array( 'slug' => 'works',   'title' => '開発実績',     'template' => 'page-works.php' ),
         array( 'slug' => 'company', 'title' => '会社案内',     'template' => 'page-company.php' ),
+        array( 'slug' => 'news',    'title' => 'お知らせ',     'template' => 'page-news.php' ),
         array( 'slug' => 'contact', 'title' => 'お問い合わせ', 'template' => 'page-contact.php' ),
 
         // Child page dari 事業内容 (parent: service, URL: /service/{slug}/)
