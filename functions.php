@@ -231,3 +231,158 @@ function apricot_theme_head_meta() {
     }
 }
 add_action( 'wp_head', 'apricot_theme_head_meta', 1 );
+
+/**
+ * Auto-create halaman (page)
+ *
+ * Membuat halaman (post type page) yang sesuai dengan template page-*.php
+ * secara otomatis, jadi tidak perlu bikin satu-satu manual di wp-admin.
+ *
+ * Ada 2 trigger:
+ * 1) Saat theme ini diaktifkan (after_switch_theme) ... otomatis jalan saat install baru
+ * 2) Untuk environment yang theme-nya sudah aktif duluan, ada tombol
+ *    "今すぐ自動作成する" (Buat Sekarang) di notice admin dashboard
+ *    (lewat admin-post.php. Manual, tapi tidak perlu tulis kode/command apa pun)
+ *
+ * Kalau halaman dengan slug yang sama sudah ada, otomatis di-skip, jadi
+ * dijalankan berkali-kali pun tidak akan bikin duplikat.
+ */
+function apricot_theme_get_page_definitions() {
+    return array(
+        // Halaman utama (tanpa parent)
+        array( 'slug' => 'message', 'title' => '代表者挨拶',   'template' => 'page-message.php' ),
+        array( 'slug' => 'service', 'title' => '事業内容',     'template' => 'page-service.php' ),
+        array( 'slug' => 'works',   'title' => '開発実績',     'template' => 'page-works.php' ),
+        array( 'slug' => 'company', 'title' => '会社案内',     'template' => 'page-company.php' ),
+        array( 'slug' => 'contact', 'title' => 'お問い合わせ', 'template' => 'page-contact.php' ),
+
+        // Child page dari 事業内容 (parent: service, URL: /service/{slug}/)
+        array( 'slug' => 'system-development', 'title' => 'システム受託開発',       'template' => 'page-system-development.php', 'parent' => 'service' ),
+        array( 'slug' => 'web-app',            'title' => 'Web・アプリ制作',       'template' => 'page-web-app.php',            'parent' => 'service' ),
+        array( 'slug' => 'it-consulting',      'title' => 'ITコンサルティング',     'template' => 'page-it-consulting.php',      'parent' => 'service' ),
+        array( 'slug' => 'ai-support',         'title' => 'AI導入支援',            'template' => 'page-ai-support.php',         'parent' => 'service' ),
+        array( 'slug' => 'global-support',     'title' => 'グローバル支援',         'template' => 'page-global-support.php',     'parent' => 'service' ),
+        array( 'slug' => 'package',            'title' => 'パッケージ・サービス提供', 'template' => 'page-package.php',          'parent' => 'service' ),
+        array( 'slug' => 'hr-operation',       'title' => '人材・運用支援',         'template' => 'page-hr-operation.php',       'parent' => 'service' ),
+    );
+}
+
+/**
+ * Membuat hanya halaman yang belum ada.
+ *
+ * @return string[] Daftar label halaman yang baru dibuat kali ini ("Judul (/slug/)")
+ */
+function apricot_theme_create_missing_pages() {
+    $created     = array();
+    $slug_to_id  = array();
+
+    foreach ( apricot_theme_get_page_definitions() as $def ) {
+        $existing = get_page_by_path( $def['slug'] );
+        if ( $existing ) {
+            $slug_to_id[ $def['slug'] ] = $existing->ID;
+            continue;
+        }
+
+        // Cari ID parent page (di array, "service" diproses lebih dulu daripada child-nya,
+        // jadi biasanya bisa diambil dari $slug_to_id, tapi jaga-jaga cek DB juga)
+        $parent_id = 0;
+        if ( ! empty( $def['parent'] ) ) {
+            if ( isset( $slug_to_id[ $def['parent'] ] ) ) {
+                $parent_id = $slug_to_id[ $def['parent'] ];
+            } else {
+                $parent_page = get_page_by_path( $def['parent'] );
+                if ( $parent_page ) {
+                    $parent_id = $parent_page->ID;
+                }
+            }
+        }
+
+        $post_id = wp_insert_post( array(
+            'post_title'  => $def['title'],
+            'post_name'   => $def['slug'],
+            'post_type'   => 'page',
+            'post_status' => 'publish',
+            'post_parent' => $parent_id,
+        ), true );
+
+        if ( is_wp_error( $post_id ) || ! $post_id ) {
+            continue;
+        }
+
+        update_post_meta( $post_id, '_wp_page_template', $def['template'] );
+        $slug_to_id[ $def['slug'] ] = $post_id;
+        $created[] = $def['title'] . ' (/' . $def['slug'] . '/)';
+    }
+
+    return $created;
+}
+
+/**
+ * Trigger 1: otomatis jalan saat theme ini diaktifkan
+ */
+add_action( 'after_switch_theme', 'apricot_theme_create_missing_pages' );
+
+/**
+ * Trigger 2: tombol manual untuk environment yang theme-nya sudah aktif duluan
+ * (ditampilkan sebagai notice di dashboard wp-admin)
+ */
+function apricot_theme_pages_admin_notice() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    // Cek semua halaman cuma untuk nampilin notice ini biayanya kecil, jadi langsung dijalankan saja
+    $missing = 0;
+    foreach ( apricot_theme_get_page_definitions() as $def ) {
+        if ( ! get_page_by_path( $def['slug'] ) ) {
+            $missing++;
+        }
+    }
+    if ( $missing === 0 ) {
+        return;
+    }
+
+    $url = wp_nonce_url(
+        admin_url( 'admin-post.php?action=apricot_create_pages' ),
+        'apricot_create_pages'
+    );
+    echo '<div class="notice notice-warning"><p>';
+    echo 'Apricotテーマ: 未作成の固定ページが ' . intval( $missing ) . ' 件あります。';
+    echo ' <a href="' . esc_url( $url ) . '" class="button button-primary">今すぐ自動作成する</a>';
+    echo '</p></div>';
+}
+add_action( 'admin_notices', 'apricot_theme_pages_admin_notice' );
+
+/**
+ * Menangani request pembuatan halaman yang dikirim lewat tombol manual
+ */
+function apricot_theme_handle_create_pages_action() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( '権限がありません。' );
+    }
+    check_admin_referer( 'apricot_create_pages' );
+
+    $created  = apricot_theme_create_missing_pages();
+    $redirect = add_query_arg(
+        array( 'apricot_pages_created' => count( $created ) ),
+        admin_url( 'index.php' )
+    );
+    wp_safe_redirect( $redirect );
+    exit;
+}
+add_action( 'admin_post_apricot_create_pages', 'apricot_theme_handle_create_pages_action' );
+
+/**
+ * Menampilkan hasil di dashboard setelah proses pembuatan selesai
+ */
+function apricot_theme_pages_created_notice() {
+    if ( ! isset( $_GET['apricot_pages_created'] ) ) {
+        return;
+    }
+    $count = intval( $_GET['apricot_pages_created'] );
+    echo '<div class="notice notice-success is-dismissible"><p>';
+    echo $count > 0
+        ? $count . ' 件の固定ページを自動作成しました。'
+        : '作成対象の固定ページはありませんでした（すべて既に存在します）。';
+    echo '</p></div>';
+}
+add_action( 'admin_notices', 'apricot_theme_pages_created_notice' );
