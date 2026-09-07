@@ -139,7 +139,7 @@ get_header();
             <div class="company-info__row">
               <dt>AI支援サイト</dt>
               <dd>
-                <a href="<?php echo esc_url( home_url( '/ai/' ) ); ?>" target="_blank" rel="noopener noreferrer">
+                <a href="<?php echo esc_url( 'http://ai.apricot-j.co.jp/' ); ?>" target="_blank" rel="noopener noreferrer">
                   AI支援サイトを見る
                 </a>
               </dd>
