@@ -84,7 +84,7 @@ get_header();
           </div>
         </a>
 
-        <a href="<?php echo esc_url( home_url( '/service/ai-support/' ) ); ?>" class="service-item">
+        <a href="https://ai.apricot.fts-tech.co.id/" class="service-item" target="_blank" rel="noopener noreferrer">
           <span class="service-item__num">04</span>
           <div class="service-item__body">
             <p class="service-item__eyebrow">AI SUPPORT</p>

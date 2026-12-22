@@ -167,7 +167,7 @@
         ],
         answer: 'AI 導入支援が合いそうです。ChatGPT や Claude などの生成AIを、社内業務で安全に使える形に整え、実務に合わせて導入できます。',
         links: [
-          { label: 'AI導入支援を見る', href: 'service/ai-support/index.html', kind: 'service' },
+          { label: 'AI導入支援を見る', href: 'https://ai.apricot.fts-tech.co.id/', kind: 'service' },
         ]
       },
       {
