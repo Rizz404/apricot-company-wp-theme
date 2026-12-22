@@ -22,9 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
           </span>
         </a>
         <address class="site-footer__address">
-          〒141-0021<br>
-          東京都品川区上大崎3-5-3<br>
-          朝日目黒ビジネスマンション　404号室
+          〒153-0064<br>
+          東京都目黒区下目黒1丁目3番2号<br>
+          ライオンズマンション目黒第3　102号
         </address>
         <p class="site-footer__tel">TEL：03-6264-8940（代表）</p>
       </div>

@@ -29,7 +29,7 @@ get_header();
         <article class="company-card company-card--location">
           <div class="company-map">
             <iframe
-              src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E4%B8%8A%E5%A4%A7%E5%B4%8E3-5-3&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%8B%E7%9B%AE%E9%BB%921-3-2&t=&z=16&ie=UTF8&iwloc=&output=embed"
               title="株式会社アプリコット 所在地マップ"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -67,7 +67,7 @@ get_header();
           </dl>
 
           <a class="company-location__link"
-             href="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E4%B8%8A%E5%A4%A7%E5%B4%8E3-5-3"
+             href="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%8B%E7%9B%AE%E9%BB%921-3-2"
              target="_blank" rel="noopener noreferrer">
             Googleマップで開く
           </a>
@@ -87,9 +87,9 @@ get_header();
             <div class="company-info__row">
               <dt>所在地</dt>
               <dd>
-                〒141-0021<br>
-                東京都品川区上大崎3-5-3<br>
-                朝日目黒ビジネスマンション　404号室
+                〒153-0064<br>
+                東京都目黒区下目黒1丁目3番2号<br>
+                ライオンズマンション目黒第3　102号
               </dd>
             </div>
             <div class="company-info__row">
